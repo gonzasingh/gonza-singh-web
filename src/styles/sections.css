@@ -602,6 +602,7 @@
 .cta-band,
 .combo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 28px;
   padding: clamp(28px, 5vw, 52px);
@@ -609,7 +610,8 @@
 
 @media (min-width: 760px) {
   .cta-band:not(.cta-band--simple) {
-    grid-template-columns: 1fr auto;
+    /* columna de imagen con ancho fijo: así el tamaño del archivo no aplasta el texto */
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 340px);
     gap: 40px;
   }
 }
@@ -636,7 +638,7 @@
 
 .cta-band__img {
   justify-self: center;
-  width: min(100%, 260px);
+  width: min(100%, 340px);
   filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.35));
 }
 
