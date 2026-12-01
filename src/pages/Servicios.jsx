@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import mockupMarca from '../assets/mockup-marca.webp';
 import { IconArrow, IconWhatsApp } from '../components/Icons';
+import ProcessTimeline from '../components/ProcessTimeline';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
 import { waLink } from '../data/contacto';
-import { PROCESO, SERVICIOS } from '../data/servicios';
+import { SERVICIOS } from '../data/servicios';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Servicios() {
@@ -45,24 +46,15 @@ export default function Servicios() {
               </Link>
             </div>
           </div>
-          <img className="combo__img" src={mockupMarca} width="308" height="241" alt="" loading="lazy" />
+          <img className="combo__img" src={mockupMarca} width="894" height="791" alt="" loading="lazy" />
         </Reveal>
       </section>
 
-      <section className="section container" aria-labelledby="proceso-titulo">
-        <SectionHeading kicker="Cómo trabajo" titulo="Del primer mensaje a la entrega final" centrado />
-        <ol className="steps">
-          {PROCESO.map((p, i) => (
-            <Reveal as="li" key={p.titulo} delay={i * 80} className="step glass glass--dark">
-              <span className="step__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
+      <ProcessTimeline
+        kicker="Cómo trabajo"
+        titulo="Del primer mensaje a la entrega final"
+        texto="Sabés qué viene en cada etapa y con quién hablás siempre."
+      />
 
       <section className="container cta-band-wrap">
         <Reveal className="cta-band cta-band--simple glass glass--lime">

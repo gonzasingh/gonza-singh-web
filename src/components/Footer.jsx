@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo-header.webp';
+import logo from '../assets/logo.svg';
 import { CONTACTO, mailLink, waLink } from '../data/contacto';
 import { IconBehance, IconMail, IconPin, IconWhatsApp } from './Icons';
 
@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img src={logo} width="192" height="70" alt="Gonza Singh · Graphic & UI Designer" />
+          <img src={logo} width="2731" height="832" alt="Gonza Singh" />
           <p>Diseño gráfico, UX/UI, diseño web, branding y community management para marcas que quieren destacar.</p>
         </div>
 

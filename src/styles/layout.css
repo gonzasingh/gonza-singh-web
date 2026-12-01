@@ -109,7 +109,7 @@
 
 .nav__brand img {
   width: auto;
-  height: 38px;
+  height: 46px;
 }
 
 .nav__toggle {
@@ -219,8 +219,8 @@
 
 .footer__brand img {
   width: auto;
-  height: 44px;
-  margin-bottom: 16px;
+  height: 72px;
+  margin-bottom: 20px;
 }
 
 .footer__brand p {

@@ -3,12 +3,13 @@ import astronauta from '../assets/astronauta.webp';
 import laptop from '../assets/mockup-laptop.webp';
 import megafono from '../assets/megafono.webp';
 import { IconArrow, IconBehance, IconSpark, IconWhatsApp } from '../components/Icons';
+import ProcessTimeline from '../components/ProcessTimeline';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
 import WorkCard from '../components/WorkCard';
 import { CONTACTO, waLink } from '../data/contacto';
-import { HERRAMIENTAS, PROCESO, SERVICIOS } from '../data/servicios';
+import { HERRAMIENTAS, SERVICIOS } from '../data/servicios';
 import { TRABAJOS } from '../data/trabajos';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -55,7 +56,7 @@ export default function Home() {
         </div>
 
         <div className="hero__visual" aria-hidden="true">
-          <img className="hero__img" src={laptop} width="337" height="278" alt="" fetchPriority="high" />
+          <img className="hero__img" src={laptop} width="1100" height="864" alt="" fetchPriority="high" />
           <span className="chip chip--lime chip--a">Branding</span>
           <span className="chip chip--yellow chip--b">UX / UI</span>
           <span className="chip chip--grey chip--c">Redes sociales</span>
@@ -112,30 +113,16 @@ export default function Home() {
       </section>
 
       {/* PROCESO */}
-      <section className="section container" aria-labelledby="proceso-titulo">
-        <SectionHeading
-          kicker="Cómo trabajo"
-          titulo="Un proceso simple, sin vueltas"
-          texto="Sabés qué viene en cada etapa y con quién hablás siempre."
-          centrado
-        />
-        <ol className="steps">
-          {PROCESO.map((p, i) => (
-            <Reveal as="li" key={p.titulo} delay={i * 80} className="step glass glass--dark">
-              <span className="step__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
+      <ProcessTimeline
+        kicker="Cómo trabajo"
+        titulo="Un proceso simple, sin vueltas"
+        texto="Sabés qué viene en cada etapa y con quién hablás siempre."
+      />
 
       {/* SOBRE MÍ */}
       <section className="section container about" aria-labelledby="sobre-titulo">
         <Reveal className="about__media">
-          <img src={astronauta} width="263" height="361" alt="" loading="lazy" />
+          <img src={astronauta} width="736" height="989" alt="" loading="lazy" />
         </Reveal>
         <div className="about__copy">
           <SectionHeading kicker="Sobre mí" titulo="Hola, soy Gonza" />
@@ -176,7 +163,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <img className="cta-band__img" src={megafono} width="234" height="178" alt="" loading="lazy" />
+          <img className="cta-band__img" src={megafono} width="980" height="745" alt="" loading="lazy" />
         </Reveal>
       </section>
     </>

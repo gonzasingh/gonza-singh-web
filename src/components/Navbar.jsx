@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logo from '../assets/logo-header.webp';
+import logo from '../assets/logo.svg';
 import { IconArrow, IconClose, IconMenu } from './Icons';
 
 const ENLACES = [
@@ -38,7 +38,7 @@ export default function Navbar() {
     <header className={`nav${scrolled ? ' nav--scrolled' : ''}${abierto ? ' nav--open' : ''}`}>
       <div className="nav__bar">
         <Link to="/" className="nav__brand" aria-label="Gonza Singh, ir al inicio">
-          <img src={logo} width="192" height="70" alt="Gonza Singh · Graphic & UI Designer" />
+          <img src={logo} width="2731" height="832" alt="Gonza Singh" />
         </Link>
 
         <nav id="menu-principal" className="nav__links" aria-label="Principal">
