@@ -24,9 +24,9 @@ export default function Home() {
         <div className="hero__copy">
           <p className="tag">Disponible · Tucumán → mundo</p>
           <h1 id="hero-titulo">
-            Diseño <br />
-            <span className="chrome">del futuro</span> <br />
-            para tu marca
+            Diseñamos <br />
+            <span className="chrome">el futuro</span> <br />
+            de tu marca
           </h1>
           <p className="hero__lead">
             Identidades, redes, webs e interfaces que se ven bien y venden mejor. Diseño gráfico, UX/UI y Community
