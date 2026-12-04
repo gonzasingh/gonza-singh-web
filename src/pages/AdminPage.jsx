@@ -48,7 +48,7 @@ function Tarjeta({ solicitud: s, onError }) {
   };
 
   return (
-    <li className={`req glass glass--dark req--${s.estado}`}>
+    <li className={`req glass req--${s.estado}`}>
       <div className="req__head">
         <div>
           <h3>{s.nombre}</h3>
@@ -64,7 +64,7 @@ function Tarjeta({ solicitud: s, onError }) {
 
       <div className="req__actions">
         {wa && (
-          <a className="btn btn--wa btn--sm" href={wa} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--primary btn--sm" href={wa} target="_blank" rel="noopener noreferrer">
             <IconWhatsApp /> {s.telefono}
           </a>
         )}
@@ -183,7 +183,7 @@ function Panel() {
 
   if (!firebaseListo) {
     return (
-      <div className="admin__card glass glass--dark">
+      <div className="admin__card glass">
         <IconLock width="30" height="30" />
         <h2>Firebase todavía no está configurado</h2>
         <p>
@@ -204,7 +204,7 @@ function Panel() {
 
   if (!user) {
     return (
-      <div className="admin__card glass glass--dark">
+      <div className="admin__card glass">
         <IconLock width="30" height="30" />
         <h2>Ingresá con tu cuenta</h2>
         <p>Solo la cuenta de administrador puede ver los pedidos de presupuesto.</p>
@@ -222,7 +222,7 @@ function Panel() {
 
   if (!esAdmin) {
     return (
-      <div className="admin__card glass glass--dark">
+      <div className="admin__card glass">
         <IconLock width="30" height="30" />
         <h2>Sin acceso</h2>
         <p>

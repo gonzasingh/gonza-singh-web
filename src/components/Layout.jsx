@@ -4,16 +4,16 @@ import Footer from './Footer';
 import Navbar from './Navbar';
 import WhatsAppFab from './WhatsAppFab';
 
-// Al cambiar de ruta vuelve arriba (salvo que haya un #ancla).
+// Al navegar vuelve arriba (o baja hasta el #ancla, aunque ya se esté en esa dirección).
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -23,6 +23,7 @@ export default function Layout() {
       <a href="#contenido" className="skip">
         Saltar al contenido
       </a>
+      {/* dos auroras y la grilla de fondo */}
       <div className="ambient" aria-hidden="true">
         <span />
         <span />

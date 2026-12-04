@@ -1,11 +1,10 @@
-// Servicios que se ofrecen. `icono` coincide con una clave de components/Icons.jsx
+// Servicios que se ofrecen. `corto` es el nombre en las tarjetas; `titulo`, el del formulario.
 export const SERVICIOS = [
   {
     slug: 'redes-sociales',
     titulo: 'Diseño para redes sociales',
+    corto: 'Redes sociales',
     resumen: 'Posteos, reels, carruseles y stories con la identidad de tu marca, en packs mensuales.',
-    icono: 'redes',
-    tono: 'lime',
     puntos: [
       'Posteos estáticos en alta resolución',
       'Reels y carruseles con motion',
@@ -16,9 +15,8 @@ export const SERVICIOS = [
   {
     slug: 'community-management',
     titulo: 'Community Management',
+    corto: 'Community Management',
     resumen: 'Estrategia, redacción persuasiva, programación y moderación en plataformas Meta.',
-    icono: 'cm',
-    tono: 'yellow',
     puntos: [
       'Calendario editorial mensual con objetivos',
       'Copy orientado a conversión',
@@ -29,9 +27,8 @@ export const SERVICIOS = [
   {
     slug: 'apps',
     titulo: 'Diseño de interfaces para apps',
+    corto: 'UI para apps',
     resumen: 'Interfaces UI para iOS y Android con Design System y prototipo navegable.',
-    icono: 'apps',
-    tono: 'grey',
     puntos: [
       'Wireframes y diseño de alta fidelidad en Figma',
       'Prototipo interactivo para pruebas de usabilidad',
@@ -42,9 +39,8 @@ export const SERVICIOS = [
   {
     slug: 'diseno-web',
     titulo: 'Diseño web',
+    corto: 'Diseño web',
     resumen: 'Landing pages, sitios institucionales y tiendas online responsive, pensados para convertir.',
-    icono: 'web',
-    tono: 'lime',
     puntos: [
       'Diseño a medida en Figma con tu identidad',
       'Desarrollo responsive: móvil, tablet y escritorio',
@@ -55,9 +51,8 @@ export const SERVICIOS = [
   {
     slug: 'marca',
     titulo: 'Diseño de marca',
+    corto: 'Diseño de marca',
     resumen: 'Logo y sistema visual pensados para usarse, con archivos listos para imprenta y pantalla.',
-    icono: 'marca',
-    tono: 'yellow',
     puntos: [
       'Logotipo con variantes: color, monocromo, positivo y negativo',
       'Paleta de colores y tipografías corporativas',
@@ -68,9 +63,8 @@ export const SERVICIOS = [
   {
     slug: 'identidad-empresarial',
     titulo: 'Identidad empresarial',
+    corto: 'Identidad empresarial',
     resumen: 'Rebranding y ecosistema gráfico completo para empresas y organizaciones.',
-    icono: 'identidad',
-    tono: 'grey',
     puntos: [
       'Investigación de mercado y estrategia de marca',
       'Manual de marca completo',

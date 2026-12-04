@@ -9,7 +9,7 @@ export default function WorkCard({ trabajo, delay = 0 }) {
   return (
     <Reveal delay={delay}>
       <a
-        className="work glass glass--dark"
+        className="work glass"
         href={trabajo.url}
         target="_blank"
         rel="noopener noreferrer"
@@ -30,13 +30,12 @@ export default function WorkCard({ trabajo, delay = 0 }) {
               onError={() => setFalla(true)}
             />
           )}
-          <span className="work__badge">
-            Behance <IconArrow width="16" height="16" />
-          </span>
         </div>
-        <div className="work__body">
+        <div className="work__caption glass">
           <h3>{trabajo.titulo}</h3>
-          <p>{trabajo.categoria}</p>
+          <p>
+            {trabajo.categoria} <IconArrow width="14" height="14" />
+          </p>
         </div>
       </a>
     </Reveal>

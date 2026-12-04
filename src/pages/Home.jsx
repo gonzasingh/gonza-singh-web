@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import astronauta from '../assets/astronauta.webp';
 import laptop from '../assets/mockup-laptop.webp';
 import megafono from '../assets/megafono.webp';
-import { IconArrow, IconBehance, IconSpark, IconWhatsApp } from '../components/Icons';
+import CtaPanel from '../components/CtaPanel';
+import { IconArrow, IconWhatsApp } from '../components/Icons';
 import ProcessTimeline from '../components/ProcessTimeline';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
@@ -21,53 +22,47 @@ export default function Home() {
       {/* HERO */}
       <section className="hero container" aria-labelledby="hero-titulo">
         <div className="hero__copy">
-          <p className="pill">
-            <IconSpark width="16" height="16" /> Diseño gráfico · UX/UI · Community Management
-          </p>
+          <p className="tag">Disponible · Tucumán → mundo</p>
           <h1 id="hero-titulo">
-            Diseño que hace <em>crecer</em> tu marca
+            Diseño <br />
+            <span className="chrome">del futuro</span> <br />
+            para tu marca
           </h1>
           <p className="hero__lead">
-            Soy Gonza Singh, diseñador gráfico y UX/UI. Creo identidades, piezas para redes, sitios web e interfaces
-            que se ven bien y venden mejor, y me ocupo también de gestionar tus redes sociales.
+            Identidades, redes, webs e interfaces que se ven bien y venden mejor. Diseño gráfico, UX/UI y Community
+            Management en un solo lugar.
           </p>
           <div className="hero__cta">
             <Link to="/presupuesto" className="btn btn--primary btn--lg">
-              Pedí tu presupuesto <IconArrow />
+              Empezar un proyecto <IconArrow />
             </Link>
             <Link to="/trabajos" className="btn btn--ghost btn--lg">
-              Ver mis trabajos
+              Ver trabajos
             </Link>
           </div>
-          <ul className="hero__facts" aria-label="En números">
-            <li>
-              <strong>+7</strong>
-              <span>años de experiencia</span>
-            </li>
-            <li>
-              <strong>6</strong>
-              <span>servicios de diseño y gestión</span>
-            </li>
-            <li>
-              <strong>1</strong>
-              <span>solo contacto, de principio a fin</span>
-            </li>
-          </ul>
         </div>
 
-        <div className="hero__visual" aria-hidden="true">
-          <img className="hero__img" src={laptop} width="1100" height="864" alt="" fetchPriority="high" />
-          <span className="chip chip--lime chip--a">Branding</span>
-          <span className="chip chip--yellow chip--b">UX / UI</span>
-          <span className="chip chip--grey chip--c">Redes sociales</span>
+        <div className="hero__visual">
+          <img
+            className="hero__img"
+            src={astronauta}
+            width="736"
+            height="989"
+            alt="Astronauta en un sillón, ilustración de Gonza Singh"
+            fetchPriority="high"
+          />
+          <p className="hero__badge glass">
+            <strong>+7</strong> años diseñando
+          </p>
         </div>
       </section>
 
       {/* HERRAMIENTAS */}
       <section className="marquee" aria-label="Herramientas con las que trabajo">
         <div className="marquee__track">
-          {[0, 1].map((copia) => (
-            <ul key={copia} className="marquee__list" aria-hidden={copia === 1 ? 'true' : undefined}>
+          {/* cuatro copias: la animación recorre la mitad y sigue sin cortes en pantallas anchas */}
+          {[0, 1, 2, 3].map((copia) => (
+            <ul key={copia} className="marquee__list" aria-hidden={copia > 0 ? 'true' : undefined}>
               {HERRAMIENTAS.map((h) => (
                 <li key={h}>{h}</li>
               ))}
@@ -79,25 +74,31 @@ export default function Home() {
       {/* SERVICIOS */}
       <section className="section container" aria-labelledby="servicios-titulo">
         <SectionHeading
+          id="servicios-titulo"
           kicker="Servicios"
-          titulo="Todo lo que tu marca necesita para verse y comunicar bien"
+          titulo={
+            <>
+              Un sistema <span className="chrome">completo</span>
+            </>
+          }
           texto="Desde la identidad hasta el día a día en redes. Podés contratar un servicio puntual o combinarlos."
         />
-        <div className="grid grid--3">
+        <div className="bento">
           {SERVICIOS.map((s, i) => (
-            <ServiceCard key={s.slug} servicio={s} delay={(i % 3) * 80} />
+            <ServiceCard key={s.slug} servicio={s} numero={i + 1} delay={(i % 2) * 80} />
           ))}
         </div>
       </section>
 
       {/* TRABAJOS */}
       <section className="section container" aria-labelledby="trabajos-titulo">
-        <SectionHeading
-          kicker="Trabajos"
-          titulo="Algunos proyectos de mi portfolio"
-          texto="Los proyectos completos están en mi perfil de Behance. Acá van los más recientes."
-        />
-        <div className="grid grid--3">
+        <div className="section-head-row">
+          <SectionHeading id="trabajos-titulo" kicker="Trabajos" titulo="Selección" />
+          <a className="link-lime" href={CONTACTO.behance} target="_blank" rel="noopener noreferrer">
+            Behance <IconArrow width="16" height="16" />
+          </a>
+        </div>
+        <div className="works">
           {TRABAJOS.slice(0, 3).map((t, i) => (
             <WorkCard key={t.id} trabajo={t} delay={i * 80} />
           ))}
@@ -106,26 +107,35 @@ export default function Home() {
           <Link to="/trabajos" className="btn btn--ghost">
             Ver todos los trabajos
           </Link>
-          <a className="btn btn--ghost" href={CONTACTO.behance} target="_blank" rel="noopener noreferrer">
-            <IconBehance /> Ver perfil en Behance
-          </a>
         </div>
       </section>
 
       {/* PROCESO */}
       <ProcessTimeline
         kicker="Cómo trabajo"
-        titulo="Un proceso simple, sin vueltas"
+        titulo={
+          <>
+            Un proceso <span className="chrome">sin vueltas</span>
+          </>
+        }
         texto="Sabés qué viene en cada etapa y con quién hablás siempre."
       />
 
       {/* SOBRE MÍ */}
       <section className="section container about" aria-labelledby="sobre-titulo">
         <Reveal className="about__media">
-          <img src={astronauta} width="736" height="989" alt="" loading="lazy" />
+          <img src={laptop} width="1100" height="864" alt="" loading="lazy" />
         </Reveal>
         <div className="about__copy">
-          <SectionHeading kicker="Sobre mí" titulo="Hola, soy Gonza" />
+          <SectionHeading
+            id="sobre-titulo"
+            kicker="Sobre mí"
+            titulo={
+              <>
+                Hola, soy <span className="chrome">Gonza</span>
+              </>
+            }
+          />
           <Reveal delay={80}>
             <p>
               Soy Diseñador Gráfico Senior con más de siete años de experiencia. Trabajo desde San Miguel de Tucumán
@@ -136,6 +146,20 @@ export default function Home() {
               Me gusta que el cliente participe: trabajamos con revisiones, tiempos claros y una sola persona
               responsable de todo el proceso.
             </p>
+            <ul className="facts" aria-label="En números">
+              <li className="glass">
+                <strong>+7</strong>
+                <span>años de experiencia</span>
+              </li>
+              <li className="glass">
+                <strong>{SERVICIOS.length}</strong>
+                <span>servicios de diseño y gestión</span>
+              </li>
+              <li className="glass">
+                <strong>1</strong>
+                <span>solo contacto, de principio a fin</span>
+              </li>
+            </ul>
             <Link to="/presupuesto" className="btn btn--primary">
               Hablemos de tu proyecto <IconArrow />
             </Link>
@@ -143,29 +167,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* LLAMADO FINAL */}
-      <section className="container cta-band-wrap" aria-labelledby="cta-titulo">
-        <Reveal className="cta-band glass glass--lime">
-          <div>
-            <h2 id="cta-titulo">¿Tenés un proyecto en mente?</h2>
-            <p>Contame qué necesitás y te preparo un presupuesto personalizado, sin compromiso.</p>
-            <div className="cta-band__actions">
-              <Link to="/presupuesto" className="btn btn--dark btn--lg">
-                Pedir presupuesto <IconArrow />
-              </Link>
-              <a
-                className="btn btn--wa btn--lg"
-                href={waLink('Hola Gonza! Quiero consultarte por un proyecto.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <IconWhatsApp /> Escribime por WhatsApp
-              </a>
-            </div>
-          </div>
-          <img className="cta-band__img" src={megafono} width="980" height="745" alt="" loading="lazy" />
-        </Reveal>
-      </section>
+      {/* CONTACTO */}
+      <CtaPanel
+        id="contacto"
+        etiqueta="Hablemos"
+        titulo={
+          <>
+            ¿Tu próxima <span className="chrome">idea?</span>
+          </>
+        }
+        texto="Contame qué necesitás y te preparo un presupuesto sin compromiso."
+        imagen={{ src: megafono, width: 980, height: 745 }}
+      >
+        <Link to="/presupuesto" className="btn btn--primary btn--lg">
+          Pedir presupuesto <IconArrow />
+        </Link>
+        <a
+          className="btn btn--ghost btn--lg"
+          href={waLink('Hola Gonza! Quiero consultarte por un proyecto.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <IconWhatsApp /> WhatsApp
+        </a>
+      </CtaPanel>
     </>
   );
 }

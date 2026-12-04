@@ -83,7 +83,7 @@ function Gracias({ datos, onOtro }) {
         Si querés agilizarlo, avisame también por WhatsApp con tus datos ya cargados.
       </p>
       <div className="thanks__actions">
-        <a className="btn btn--wa" href={waLink(resumen(datos))} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--primary" href={waLink(resumen(datos))} target="_blank" rel="noopener noreferrer">
           <IconWhatsApp /> Avisar por WhatsApp
         </a>
         <button type="button" className="btn btn--ghost" onClick={onOtro}>
@@ -313,7 +313,7 @@ export default function QuoteForm() {
             <strong>{aviso}</strong> Podés mandarme el mismo mensaje por otro medio, ya está armado:
           </p>
           <div className="notice__actions">
-            <a className="btn btn--wa btn--sm" href={waLink(textoRespaldo)} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--primary btn--sm" href={waLink(textoRespaldo)} target="_blank" rel="noopener noreferrer">
               <IconWhatsApp /> Enviar por WhatsApp
             </a>
             <a className="btn btn--ghost btn--sm" href={mailLink('Pedido de presupuesto', textoRespaldo)}>

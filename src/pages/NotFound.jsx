@@ -7,7 +7,7 @@ export default function NotFound() {
 
   return (
     <section className="notfound container">
-      <p className="notfound__code" aria-hidden="true">
+      <p className="notfound__code chrome" aria-hidden="true">
         404
       </p>
       <h1>No encontré esa página</h1>

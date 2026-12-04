@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import mockupMarca from '../assets/mockup-marca.webp';
+import CtaPanel from '../components/CtaPanel';
 import { IconArrow, IconWhatsApp } from '../components/Icons';
 import ProcessTimeline from '../components/ProcessTimeline';
 import Reveal from '../components/Reveal';
@@ -18,31 +19,38 @@ export default function Servicios() {
         <SectionHeading
           as="h1"
           kicker="Servicios"
-          titulo="Diseño y gestión para marcas que quieren destacar"
+          titulo={
+            <>
+              Diseño y <span className="chrome">gestión</span>
+            </>
+          }
           texto="Elegí un servicio o combiná varios. Cada proyecto se presupuesta a medida: contame qué necesitás y te respondo con una propuesta clara."
         />
       </header>
 
       <section className="section section--tight container" aria-label="Lista de servicios">
-        <div className="grid grid--3">
+        <div className="bento">
           {SERVICIOS.map((s, i) => (
-            <ServiceCard key={s.slug} servicio={s} detallado delay={(i % 3) * 80} />
+            <ServiceCard key={s.slug} servicio={s} numero={i + 1} detallado delay={(i % 2) * 80} />
           ))}
         </div>
       </section>
 
       <section className="container combo-wrap" aria-labelledby="combo-titulo">
-        <Reveal className="combo glass glass--yellow">
-          <div className="combo__copy">
-            <p className="kicker">Combo</p>
-            <h2 id="combo-titulo">Gestión 360: diseño + redes en un solo pack</h2>
-            <p>
-              Diseño las piezas, programo las publicaciones, respondo a tu comunidad y te paso un informe mensual.
-              Todo coordinado por la misma persona, con una sola propuesta y un solo presupuesto.
+        <Reveal className="combo glass">
+          <span className="cta__glow" aria-hidden="true" />
+          <div>
+            <p className="tag">Combo</p>
+            <h2 id="combo-titulo" className="cta__title">
+              Gestión <span className="chrome">360</span>
+            </h2>
+            <p className="cta__text">
+              Diseño + redes en un solo pack. Diseño las piezas, programo las publicaciones, respondo a tu comunidad y
+              te paso un informe mensual, con una sola propuesta y un solo presupuesto.
             </p>
-            <div className="combo__actions">
-              <Link to="/presupuesto?servicio=combo" className="btn btn--dark">
-                Quiero un presupuesto combinado <IconArrow />
+            <div className="cta__actions">
+              <Link to="/presupuesto?servicio=combo" className="btn btn--primary btn--lg">
+                Quiero el combo <IconArrow />
               </Link>
             </div>
           </div>
@@ -52,31 +60,35 @@ export default function Servicios() {
 
       <ProcessTimeline
         kicker="Cómo trabajo"
-        titulo="Del primer mensaje a la entrega final"
-        texto="Sabés qué viene en cada etapa y con quién hablás siempre."
+        titulo={
+          <>
+            Paso a <span className="chrome">paso</span>
+          </>
+        }
+        texto="Del primer mensaje a la entrega final: sabés qué viene en cada etapa y con quién hablás siempre."
       />
 
-      <section className="container cta-band-wrap">
-        <Reveal className="cta-band cta-band--simple glass glass--lime">
-          <div>
-            <h2>¿No sabés bien qué necesitás?</h2>
-            <p>Escribime y lo charlamos. Te ayudo a definir por dónde empezar.</p>
-            <div className="cta-band__actions">
-              <Link to="/presupuesto" className="btn btn--dark btn--lg">
-                Pedir presupuesto <IconArrow />
-              </Link>
-              <a
-                className="btn btn--wa btn--lg"
-                href={waLink('Hola Gonza! Quiero consultarte por tus servicios.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <IconWhatsApp /> WhatsApp
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <CtaPanel
+        etiqueta="Hablemos"
+        titulo={
+          <>
+            ¿No sabés qué <span className="chrome">elegir?</span>
+          </>
+        }
+        texto="Escribime y lo charlamos. Te ayudo a definir por dónde empezar."
+      >
+        <Link to="/presupuesto" className="btn btn--primary btn--lg">
+          Pedir presupuesto <IconArrow />
+        </Link>
+        <a
+          className="btn btn--ghost btn--lg"
+          href={waLink('Hola Gonza! Quiero consultarte por tus servicios.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <IconWhatsApp /> WhatsApp
+        </a>
+      </CtaPanel>
     </>
   );
 }

@@ -19,7 +19,7 @@ Las mismas que el proyecto *Lila del Alba*:
 | Base de datos y login | Firebase: Firestore + Authentication (Google) |
 | Build | Vite |
 | Estilos | CSS puro (sin librerías) |
-| Tipografías | Saira y Poppins (`@fontsource`, sin pedir nada a Google Fonts) |
+| Tipografías | Unbounded, Space Grotesk y JetBrains Mono (`@fontsource`, sin pedir nada a Google Fonts) |
 | Hosting | Vercel |
 
 ## Correrlo en tu computadora
@@ -98,7 +98,7 @@ Las portadas se cargan directamente desde Behance. Si alguna deja de estar dispo
 ```
 src/
   assets/        logos e imágenes
-  components/    Navbar, Footer, QuoteForm, ServiceCard, WorkCard…
+  components/    Navbar, Footer, CtaPanel, QuoteForm, ServiceCard, WorkCard…
   context/       AuthContext (sesión del administrador)
   data/          contenido editable
   firebase/      inicialización de Firebase

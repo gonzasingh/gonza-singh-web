@@ -4,21 +4,19 @@ import logo from '../assets/logo.svg';
 import { IconArrow, IconClose, IconMenu } from './Icons';
 
 const ENLACES = [
-  { to: '/', etiqueta: 'Inicio', end: true },
   { to: '/servicios', etiqueta: 'Servicios' },
   { to: '/trabajos', etiqueta: 'Trabajos' },
-  { to: '/presupuesto', etiqueta: 'Contacto' },
 ];
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { key } = useLocation();
 
-  // Cierra el menú móvil al cambiar de página
+  // Cierra el menú móvil al navegar
   useEffect(() => {
     setAbierto(false);
-  }, [pathname]);
+  }, [key]);
 
   useEffect(() => {
     // Con histéresis: aparece la píldora pasando los 60 px y se funde con el fondo debajo de los 16 px,
@@ -43,25 +41,31 @@ export default function Navbar() {
 
         <nav id="menu-principal" className="nav__links" aria-label="Principal">
           {ENLACES.map((e) => (
-            <NavLink key={e.to} to={e.to} end={e.end} className="nav__link">
+            <NavLink key={e.to} to={e.to} className="nav__link">
               {e.etiqueta}
             </NavLink>
           ))}
-          <Link to="/presupuesto" className="btn btn--primary btn--sm nav__cta">
-            Pedí tu presupuesto <IconArrow />
+          {/* ancla al bloque de contacto del inicio: no se marca como página activa */}
+          <Link to="/#contacto" className="nav__link">
+            Contacto
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="nav__toggle"
-          aria-expanded={abierto}
-          aria-controls="menu-principal"
-          aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setAbierto((v) => !v)}
-        >
-          {abierto ? <IconClose /> : <IconMenu />}
-        </button>
+        <div className="nav__actions">
+          <Link to="/presupuesto" className="btn btn--primary btn--sm nav__cta">
+            Presupuesto <IconArrow />
+          </Link>
+          <button
+            type="button"
+            className="nav__toggle"
+            aria-expanded={abierto}
+            aria-controls="menu-principal"
+            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setAbierto((v) => !v)}
+          >
+            {abierto ? <IconClose /> : <IconMenu />}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -14,34 +14,38 @@ export default function Presupuesto() {
         <SectionHeading
           as="h1"
           kicker="Presupuesto personalizado"
-          titulo="Contame tu proyecto y te respondo con una propuesta"
+          titulo={
+            <>
+              Contame tu <span className="chrome">proyecto</span>
+            </>
+          }
           texto="Dejame tus datos y qué necesitás. Te contacto por mail o WhatsApp con un presupuesto a medida, sin compromiso."
         />
       </header>
 
       <section className="section section--tight container quote" aria-label="Formulario de presupuesto">
-        <Reveal className="quote__form glass glass--dark">
+        <Reveal className="quote__form glass">
           <QuoteForm />
         </Reveal>
 
         <aside className="quote__side" aria-label="Otras formas de contacto">
-          <Reveal className="contact-card glass glass--lime" delay={60}>
+          <Reveal className="contact-card glass" delay={60}>
             <h2>¿Preferís escribirme directo?</h2>
             <p>Respondo por el medio que te quede más cómodo.</p>
             <a
-              className="btn btn--wa btn--block"
+              className="btn btn--primary btn--block"
               href={waLink('Hola Gonza! Quiero pedir un presupuesto.')}
               target="_blank"
               rel="noopener noreferrer"
             >
               <IconWhatsApp /> {CONTACTO.whatsappVisible}
             </a>
-            <a className="btn btn--dark btn--block" href={mailLink('Pedido de presupuesto')}>
+            <a className="btn btn--ghost btn--block" href={mailLink('Pedido de presupuesto')}>
               <IconMail /> {CONTACTO.email}
             </a>
           </Reveal>
 
-          <Reveal className="contact-card glass glass--dark" delay={120}>
+          <Reveal className="contact-card glass" delay={120}>
             <ul className="contact-list">
               <li>
                 <IconBehance width="22" height="22" />
@@ -56,7 +60,7 @@ export default function Presupuesto() {
             </ul>
           </Reveal>
 
-          <Reveal className="contact-card glass glass--yellow" delay={180}>
+          <Reveal className="contact-card glass" delay={180}>
             <h2>¿Qué pasa después?</h2>
             <ol className="mini-steps">
               <li>Reviso tu pedido y te contacto.</li>

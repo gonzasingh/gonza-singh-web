@@ -1,10 +1,12 @@
 import Reveal from './Reveal';
 
-export default function SectionHeading({ kicker, titulo, texto, centrado = false, as: Tag = 'h2', id, children }) {
+export default function SectionHeading({ kicker, titulo, texto, as: Titulo = 'h2', id, children }) {
   return (
-    <Reveal className={`section-heading${centrado ? ' section-heading--center' : ''}`}>
-      {kicker && <p className="kicker">{kicker}</p>}
-      <Tag id={id} className="section-title">{titulo}</Tag>
+    <Reveal className="section-heading">
+      {kicker && <p className="tag">{kicker}</p>}
+      <Titulo id={id} className="section-title">
+        {titulo}
+      </Titulo>
       {texto && <p className="section-text">{texto}</p>}
       {children}
     </Reveal>
