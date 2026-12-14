@@ -102,7 +102,9 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 13vw, 4.5rem);
+  /* "Diseñamos" (la palabra más larga) mide ~7.8em en Unbounded: el tamaño sale del ancho útil
+     (pantalla menos los 24px de margen por lado) para que nunca se corte en celulares */
+  font-size: clamp(1.5rem, calc((100vw - 48px) / 8), 4.5rem);
   line-height: 0.9;
 }
 
