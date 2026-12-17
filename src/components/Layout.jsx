@@ -11,7 +11,11 @@ function ScrollToTop() {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
+      // sin el scroll suave del sitio: la página nueva tiene que arrancar arriba, no subir animada desde el medio
+      const raiz = document.documentElement;
+      raiz.style.scrollBehavior = 'auto';
       window.scrollTo(0, 0);
+      raiz.style.scrollBehavior = '';
     }
   }, [pathname, hash, key]);
   return null;

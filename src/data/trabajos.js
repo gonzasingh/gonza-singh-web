@@ -47,3 +47,32 @@ export const TRABAJOS = [
     portada: `${CDN}7f2653155694115.Y3JvcCwxMDA3LDc4OCwxOTcsMA.png`,
   },
 ];
+
+// Webs y sistemas publicados. Se muestran primero en Trabajos y en el inicio.
+// `capturas` son imágenes de src/assets/trabajos (escritorio 16:10 y celular).
+export const PROYECTOS_WEB = [
+  {
+    id: 'lila-del-alba',
+    titulo: 'Lila del Alba',
+    categoria: 'Tienda online',
+    url: 'https://liladelalba.vercel.app',
+    descripcion: '',
+    capturas: null,
+  },
+  {
+    id: 'eunoia',
+    titulo: 'Eunoia Joyas',
+    categoria: 'Tienda online',
+    url: 'https://eunoiajoyas.vercel.app',
+    descripcion: '',
+    capturas: null,
+  },
+  {
+    id: 'sa-turno',
+    titulo: 'SA-Turno',
+    categoria: 'Turnos online',
+    url: 'https://sa-turno.vercel.app',
+    descripcion: '',
+    capturas: null,
+  },
+];

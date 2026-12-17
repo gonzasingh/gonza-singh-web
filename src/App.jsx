@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Presupuesto from './pages/Presupuesto';
+import Servicio from './pages/Servicio';
 import Servicios from './pages/Servicios';
 import Trabajos from './pages/Trabajos';
 
@@ -16,6 +17,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="servicios" element={<Servicios />} />
+        <Route path="servicios/:slug" element={<Servicio />} />
         <Route path="trabajos" element={<Trabajos />} />
         <Route path="presupuesto" element={<Presupuesto />} />
         <Route path="*" element={<NotFound />} />

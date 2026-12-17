@@ -5,13 +5,13 @@ import megafono from '../assets/megafono.webp';
 import CtaPanel from '../components/CtaPanel';
 import { IconArrow, IconWhatsApp } from '../components/Icons';
 import ProcessTimeline from '../components/ProcessTimeline';
+import ProjectCard from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
-import WorkCard from '../components/WorkCard';
 import { CONTACTO, waLink } from '../data/contacto';
 import { HERRAMIENTAS, SERVICIOS } from '../data/servicios';
-import { TRABAJOS } from '../data/trabajos';
+import { PROYECTOS_WEB } from '../data/trabajos';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Home() {
@@ -98,9 +98,9 @@ export default function Home() {
             Behance <IconArrow width="16" height="16" />
           </a>
         </div>
-        <div className="works">
-          {TRABAJOS.slice(0, 3).map((t, i) => (
-            <WorkCard key={t.id} trabajo={t} delay={i * 80} />
+        <div className="projects">
+          {PROYECTOS_WEB.slice(0, 3).map((p, i) => (
+            <ProjectCard key={p.id} proyecto={p} delay={i * 80} />
           ))}
         </div>
         <div className="section__more">

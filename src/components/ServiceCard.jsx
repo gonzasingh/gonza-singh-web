@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom';
 import { IconArrow } from './Icons';
 import Reveal from './Reveal';
 
-// Toda la tarjeta es clickeable. `detallado` muestra la lista de puntos
-// y lleva al formulario con el servicio ya elegido.
+// Toda la tarjeta es clickeable y lleva a la página del servicio. `detallado` muestra la lista de puntos.
 export default function ServiceCard({ servicio, numero, detallado = false, delay = 0 }) {
-  const destino = detallado ? `/presupuesto?servicio=${servicio.slug}` : '/servicios';
-
   return (
     <Reveal as="article" delay={delay} className={`service glass${detallado ? ' service--detail' : ''}`}>
       <span className="service__glow" aria-hidden="true" />
@@ -16,7 +13,7 @@ export default function ServiceCard({ servicio, numero, detallado = false, delay
       </div>
       <div className="service__body">
         <h3>
-          <Link className="service__link" to={destino}>
+          <Link className="service__link" to={`/servicios/${servicio.slug}`}>
             {servicio.corto}
           </Link>
         </h3>
@@ -29,7 +26,7 @@ export default function ServiceCard({ servicio, numero, detallado = false, delay
               ))}
             </ul>
             <span className="service__more" aria-hidden="true">
-              Pedir presupuesto
+              Ver el servicio
             </span>
           </>
         )}

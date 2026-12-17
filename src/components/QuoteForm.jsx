@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { mailLink, waLink } from '../data/contacto';
-import { OPCIONES_EXTRA, OPCIONES_SERVICIO, PLAZOS, SERVICIOS } from '../data/servicios';
+import { OPCIONES_EXTRA, OPCIONES_SERVICIO, PLAZOS, buscarServicio } from '../data/servicios';
 import { IconCheck, IconMail, IconWhatsApp } from './Icons';
 
 const ESPERA_ENTRE_PEDIDOS_MS = 60_000;
@@ -103,7 +103,7 @@ export default function QuoteForm() {
   const servicioInicial =
     pedido === 'combo'
       ? OPCIONES_EXTRA[0]
-      : SERVICIOS.find((s) => s.slug === pedido)?.titulo ?? '';
+      : (pedido && buscarServicio(pedido)?.titulo) || '';
 
   const [valores, setValores] = useState({ ...VACIO, servicio: servicioInicial });
   const [errores, setErrores] = useState({});
