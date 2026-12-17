@@ -525,9 +525,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .projects--feature {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .project {
@@ -586,6 +583,34 @@
 .project__screen {
   aspect-ratio: 16 / 10;
   overflow: hidden;
+}
+
+.project__media--cover .work__fallback {
+  aspect-ratio: 808 / 632;
+}
+
+.project__media--cover img {
+  width: 100%;
+  aspect-ratio: 808 / 632;
+  object-fit: cover;
+  transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project:hover .project__media--cover img {
+  scale: 1.03;
+}
+
+@media (min-width: 720px) {
+  .project--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* con 2 columnas y el primero a lo ancho, si la cuenta es par el último ocupa la fila entera en vez de quedar solo */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .projects--feature > :nth-child(even):last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .project__screen img {
@@ -679,7 +704,6 @@
 
 @media (min-width: 1024px) {
   .project--wide {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     align-items: center;
@@ -702,6 +726,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project__screen img,
+  .project__media--cover img,
   .project__phone {
     transition: none;
   }

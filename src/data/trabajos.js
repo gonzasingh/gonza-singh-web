@@ -1,9 +1,24 @@
+import eunoiaCelular from '../assets/trabajos/eunoia-celular.webp';
+import eunoiaEscritorio from '../assets/trabajos/eunoia-escritorio.webp';
+import lilaCelular from '../assets/trabajos/lila-celular.webp';
+import lilaEscritorio from '../assets/trabajos/lila-escritorio.webp';
+import saturnoCelular from '../assets/trabajos/saturno-celular.webp';
+import saturnoEscritorio from '../assets/trabajos/saturno-escritorio.webp';
+
 // Proyectos del perfil de Behance (behance.net/gonzasinghsingh).
-// Para sumar uno nuevo: copiá su enlace y la imagen de portada desde Behance y agregá un objeto acá.
+// Los proyectos nuevos aparecen solos: la web los lee del feed de Behance (api/behance.js).
+// Esta lista corrige títulos y categorías, y es la que se muestra si Behance no responde.
 // `portada` es la imagen en el CDN de Behance; si no carga se muestra un fondo con el título.
 const CDN = 'https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/';
 
 export const TRABAJOS = [
+  {
+    id: '260079245',
+    titulo: 'FINIX Center',
+    categoria: 'Diseño y desarrollo web',
+    url: 'https://www.behance.net/gallery/260079245/FINIX-Center-Diseno-y-desarrollo-web',
+    portada: `${CDN}371ed9260079245.Y3JvcCwyNDgxLDE5NDAsMCww.png`,
+  },
   {
     id: '252664227',
     titulo: 'SHUGO',
@@ -48,31 +63,40 @@ export const TRABAJOS = [
   },
 ];
 
-// Webs y sistemas publicados. Se muestran primero en Trabajos y en el inicio.
-// `capturas` son imágenes de src/assets/trabajos (escritorio 16:10 y celular).
-export const PROYECTOS_WEB = [
+// Proyectos destacados: van primero en Trabajos. Los que tienen `capturas` son webs publicadas
+// (capturas de escritorio 16:10 y celular); los que tienen `portada`, casos de Behance.
+export const DESTACADOS = [
+  {
+    ...TRABAJOS[0],
+    descripcion: 'Diseño y desarrollo web. El caso completo, con el proceso, está en Behance.',
+  },
   {
     id: 'lila-del-alba',
     titulo: 'Lila del Alba',
     categoria: 'Tienda online',
     url: 'https://liladelalba.vercel.app',
-    descripcion: '',
-    capturas: null,
+    descripcion:
+      'Tienda de aromas y cuidado personal: catálogo por categorías con buscador, descuentos por cantidad y carrito de compras.',
+    capturas: { escritorio: lilaEscritorio, celular: lilaCelular },
   },
   {
     id: 'eunoia',
-    titulo: 'Eunoia Joyas',
+    titulo: 'Eunoia',
     categoria: 'Tienda online',
     url: 'https://eunoiajoyas.vercel.app',
-    descripcion: '',
-    capturas: null,
+    descripcion:
+      'Joyas en plata 925: catálogo por tipo de joya, carrito y pedido que se cierra por WhatsApp, con envíos a todo el país.',
+    capturas: { escritorio: eunoiaEscritorio, celular: eunoiaCelular },
   },
   {
     id: 'sa-turno',
-    titulo: 'SA-Turno',
+    titulo: 'Sa-Turno',
     categoria: 'Turnos online',
     url: 'https://sa-turno.vercel.app',
-    descripcion: '',
-    capturas: null,
+    descripcion:
+      'Turnero para negocios: los clientes reservan desde un link y el negocio ve la agenda, los clientes y la caja en un solo panel.',
+    capturas: { escritorio: saturnoEscritorio, celular: saturnoCelular },
   },
 ];
+
+export const PROYECTOS_WEB = DESTACADOS.filter((p) => p.capturas);

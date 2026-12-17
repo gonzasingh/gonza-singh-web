@@ -1,4 +1,4 @@
-// Lee el feed RSS público del perfil de Behance y devuelve los proyectos en JSON.
+// Lee el feed RSS público del perfil de Behance y devuelve los proyectos en JSON, del más nuevo al más viejo.
 // La CDN de Vercel guarda la respuesta una hora, así que un proyecto nuevo aparece en la web en menos de una hora.
 const USUARIO = 'gonzasinghsingh';
 const FEED = `https://www.behance.net/feeds/user?username=${USUARIO}`;
@@ -40,7 +40,8 @@ export function parsearFeed(xml) {
         fecha: limpiar(etiqueta(item, 'pubDate')) || null,
       };
     })
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) => (Date.parse(b.fecha) || 0) - (Date.parse(a.fecha) || 0));
 }
 
 export async function GET() {

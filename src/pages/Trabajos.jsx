@@ -5,13 +5,14 @@ import ProjectCard from '../components/ProjectCard';
 import SectionHeading from '../components/SectionHeading';
 import WorkCard from '../components/WorkCard';
 import { CONTACTO } from '../data/contacto';
-import { PROYECTOS_WEB } from '../data/trabajos';
+import { DESTACADOS } from '../data/trabajos';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useTrabajosBehance } from '../hooks/useTrabajosBehance';
 
 export default function Trabajos() {
   usePageTitle('Trabajos');
-  const behance = useTrabajosBehance();
+  const destacados = new Set(DESTACADOS.map((p) => p.id));
+  const behance = useTrabajosBehance().filter((t) => !destacados.has(t.id));
 
   return (
     <>
@@ -31,17 +32,17 @@ export default function Trabajos() {
       <section className="section section--tight container" aria-labelledby="webs-titulo">
         <SectionHeading
           id="webs-titulo"
-          kicker="En línea"
+          kicker="Destacados"
           titulo={
             <>
-              Webs <span className="chrome">publicadas</span>
+              Webs y <span className="chrome">sistemas</span>
             </>
           }
-          texto="Sitios reales, funcionando. Tocá cualquiera para recorrerlo."
+          texto="Sitios y tiendas reales, funcionando. Tocá cualquiera para recorrerlo."
         />
         <div className="projects projects--feature">
-          {PROYECTOS_WEB.map((p, i) => (
-            <ProjectCard key={p.id} proyecto={p} destacado={i === 0} delay={i === 0 ? 0 : ((i - 1) % 2) * 80} />
+          {DESTACADOS.map((p, i) => (
+            <ProjectCard key={p.id} proyecto={p} destacado={i === 0} delay={i === 0 ? 0 : ((i - 1) % 3) * 80} />
           ))}
         </div>
       </section>
